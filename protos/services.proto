@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package ecommerce;
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
+
+service InventoryService {
+  rpc CheckInventory(CheckInventoryRequest) returns (CheckInventoryResponse);
+  rpc SubscribeStockUpdates(StockRequest) returns (stream StockUpdate);
+}
+
+service NotificationService {
+  rpc SubscribeNotifications(stream NotificationRequest) returns (stream NotificationAck);
+}
+
+message CreateOrderRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  string status = 2;
+}
+
+message CheckInventoryRequest {
+  string product_id = 1;
+}
+
+message CheckInventoryResponse {
+  int32 stock_level = 1;
+}
+
+message StockRequest {
+  string product_id = 1;
+}
+
+message StockUpdate {
+  string product_id = 1;
+  int32 stock_level = 2;
+}
+
+message NotificationRequest {
+  string order_id = 1;
+  string status = 2;
+}
+
+message NotificationAck {
+  string order_id = 1;
+  string ack_status = 2;
+}

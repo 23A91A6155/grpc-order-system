@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  order-service:
+    build:
+      context: ./order-service
+    ports:
+      - "50051:50051"
+    environment:
+      - PORT=50051
+      - INVENTORY_SERVICE_ADDR=inventory-service:50052
+      - NOTIFICATION_SERVICE_ADDR=notification-service:50053
+    healthcheck:
+      test: ["CMD", "grpc-health-probe", "-addr=:50051"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  inventory-service:
+    build:
+      context: ./inventory-service
+    environment:
+      - PORT=50052
+    healthcheck:
+      test: ["CMD", "grpc-health-probe", "-addr=:50052"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notification-service:
+    build:
+      context: ./notification-service
+    environment:
+      - PORT=50053
+    healthcheck:
+      test: ["CMD", "grpc-health-probe", "-addr=:50053"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
